@@ -1,0 +1,25 @@
+{
+  "format": 1,
+  "version": "1.0rc1",
+  "channel": "beta",
+  "released_ts": 1797700491,
+  "system": {
+    "min": null,
+    "version": "1.0rc1"
+  },
+  "jxset": {
+    "min": null,
+    "version": null
+  },
+  "meta": "0x00000150",
+  "scenario": "scenario.yaml",
+  "install_timeout": null,
+  "revert_timeout": null,
+  "store_size": 2847559208,
+  "cache": {
+    "url": "https://github.com/JUNX-io/jx-updates/releases/download/upd-1.0rc1",
+    "paths_sha256": "0d2dcde99243319cbd2b882f7da5e92081a85edfecedd2f83b18859098bd8657"
+  },
+  "notes": "##### Junx 1.0rc1\n\nThe first release candidate of Junx 1.0\n\n<details>\n<summary>Known issues</summary>\n\n- **System → Update:** an update can be canceled only while it is being prepared (stages 01–04); a task waiting in the queue and an installation in progress cannot be canceled.\n- **Console size:** the console of the appliance needs at least 90×37 characters; on a smaller screen its window shrinks and the rest scrolls (PgDn/End).\n- **Windows without WebView2** (Windows 7, 8, 8.1, Server 2008 R2–2012 R2 and others): download JunxClient-WV2-v&lt;version&gt;.exe from the download page of the appliance; it includes WebView2 Runtime 109.\n- **Certificate of the appliance:** until a certificate of your CA is added and made active in **System → Certs**, the appliance uses its own self-signed certificate (valid for 90 days and renewed by the appliance), and the browser warns about it on the download page.\n- **AD/LDAP synchronization over TLS** checks that the DC certificate is issued for the name or address given in **Server URL**; this check cannot be turned off.\n- **Storage → Carriers:** a single disk is shown as degraded only by its SMART data; a disk without SMART stays normal while it accepts I/O.\n- **AD/LDAP sign-in:** domain users sign in with their UPN from AD, whatever its suffix; accounts without a UPN in AD cannot sign in. Connect each AD domain with one integration: with a second integration of the same domain both synchronize, but sign-in of its accounts is refused.\n\n</details>\n\n<details>\n<summary>Known limitations</summary>\n\n- **Resources → Catalog**, **Resources → Requests** and the administrator's **Control** page are not implemented yet; their menu items carry a lock.\n- **Integrations → Local DB:** a local database can be created, but its users and groups cannot be created or managed yet.\n- **Library → Resources:** the **Versioning** setting is saved but has no effect yet.\n- **Storage → Pools:** a pool cannot be deleted yet; the **DELETE** button is inactive.\n- **Library → Resources:** the settings **ACL, dynamic**, **ACL, automatic** and **ACL, requests** are saved but have no effect yet; on **Permissions → Sources** the **Approved requests** switch is always off.\n- **Integrations → Connection policy:** **Proxy** is not available yet.\n- **AD/LDAP** synchronization works with Active Directory domain controllers only: other LDAP directories are not synchronized.\n- **System → Update:** an installed release cannot be rolled back from the client; an update that fails rolls back by itself.\n- A proxy server cannot be set for release checks and downloads: an appliance that reaches the internet only through a proxy is updated from an ISO.\n- Junx Client, the appliance console and the installer are available in English only.\n- Junx Client is available for Windows only (Windows 7 and later).\n- Pools are created without ZFS redundancy (a stripe of carriers): protect the data with RAID or redundant LUNs of the storage system.\n- Junx Client does not update itself: **System → Update** updates only the appliance. Install a new client version from the download page of the appliance (https://&lt;appliance&gt;/) or with software deployment tools (Group Policy and others).\n\n</details>",
+  "changelog": ""
+}

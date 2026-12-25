@@ -1,5 +1,13 @@
 {
   "format": 1,
   "channel": "beta",
-  "list": []
+  "list": [
+    {
+      "version": "1.0rc1",
+      "manifest": "1.0rc1/manifest.json",
+      "sha256": "078db78a72d5958d0ed365d527144b0edd1f81d0ea13a8f2e05432dbc75ec54b",
+      "yanked": null,
+      "support_until_ts": null
+    }
+  ]
 }
